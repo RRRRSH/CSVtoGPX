@@ -17,3 +17,19 @@ Here is a comparison between Footprint, the point format from csvtogpx.py, and t
 ![IMG_8572](https://github.com/user-attachments/assets/d5b5e6c5-6492-439f-bc94-bfc6d15f16b3)
 
 ![IMG_8571](https://github.com/user-attachments/assets/a6e72016-e2dc-46b9-90f9-3ea63d71915e)
+
+## 命令行使用
+
+`csvtogpxseg.py` 现在支持按时间范围导出并在 GPX 中包含时间戳。示例：
+
+```powershell
+python csvtogpxseg.py --csv footprint_20260108_135843.csv --output out.gpx --start "2026-01-08T13:00:00Z" --end "2026-01-08T14:00:00Z"
+```
+
+也支持使用 epoch 秒作为时间参数：
+
+```powershell
+python csvtogpxseg.py -c footprint_20260108_135843.csv -o out.gpx -s 1673173200 -e 1673176800
+```
+
+如果不指定 `--start`/`--end`，则导出整个文件。输出 GPX 的每个 `trkpt` 都包含 `<time>` 标签（UTC，格式如 `2026-01-08T13:58:43Z`）。
